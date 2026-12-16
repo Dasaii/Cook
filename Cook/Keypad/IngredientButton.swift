@@ -1,13 +1,15 @@
 import SwiftUI
 
 struct IngredientButton: View {
+    static let size = 50.0
+
     @Environment(UnitData.self) private var app
 
     var body: some View {
         Button(action: showIngredients) {
             Text(app.selectedIngredient.emoji)
                 .font(.title)
-                .frame(width: 50, height: 50)
+                .frame(width: Self.size, height: Self.size)
         }
         .buttonStyle(.glassControl(.clear, in: .circle))
         .accessibilityLabel("Ingredient")

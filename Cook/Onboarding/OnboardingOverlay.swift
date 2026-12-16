@@ -11,9 +11,9 @@ struct OnboardingOverlay: View {
                 OnboardingHint(text: "Long press and drag to reorder units", leadingIcon: "arrow.up.and.down")
                     .offset(y: -72)
             case 1:
-                SpeechBubble(text: "Change ingredient to convert\nbetween weight and volume", tailOffset: -78)
+                SpeechBubble(text: "Change ingredient to convert\nbetween weight and volume", tailPosition: IngredientButton.size / 2)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .offset(x: -2, y: -64)
+                    .offset(y: -64)
             default:
                 EmptyView()
             }
