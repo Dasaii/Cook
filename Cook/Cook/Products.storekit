@@ -1,0 +1,31 @@
+{
+  "identifier": "7CADFAFF",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "14E7B3C6",
+      "localizations": [
+        {
+          "description": "Unlock themes and colors in Cook",
+          "displayName": "Cook Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cookpro",
+      "referenceName": "CookPro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
