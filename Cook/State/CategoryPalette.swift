@@ -8,7 +8,7 @@ struct CategoryPalette: Equatable {
     let secondaryLabel: Color
     let tint: Color
 
-    /// - Parameter position: Which of the theme's colours to use. Themes with one colour ignore it.
+    /// - Parameter position: The selected unit's position, which picks its colour. Themes with one colour ignore it.
     init(theme: Theme, position: Int) {
         background = Self.color(at: position, in: theme.background)
         selectedBackground = Self.color(at: position, in: theme.selectedUnitBackground)

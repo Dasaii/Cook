@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The app's colours and typeface. Colour lists are indexed by the colour the user picks.
+/// The app's colours and typeface. Colour lists are indexed by the selected unit's position.
 struct Theme {
     let background: [Color]
     let label: Color

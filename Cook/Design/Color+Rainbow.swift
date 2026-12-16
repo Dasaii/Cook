@@ -11,7 +11,4 @@ extension Color {
         Color(red: 0.5647, green: 0.3176, blue: 0.8784),
         Color(red: 0.8471, green: 0.2275, blue: 0.7490)
     ]
-
-    /// The colour the converter starts with: green.
-    static let defaultRainbowIndex = 3
 }

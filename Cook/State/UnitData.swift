@@ -6,7 +6,6 @@ final class UnitData {
     private enum StorageKey {
         static let category = "category"
         static let theme = "theme"
-        static let colorIndex = "colorIndex"
         static let viewStyle = "view"
         static let haptics = "haptics"
         static let onboardingStep = "onboardingStep"
@@ -26,11 +25,6 @@ final class UnitData {
 
     var currentTheme: ThemeName {
         didSet { defaults.set(currentTheme.rawValue, forKey: StorageKey.theme) }
-    }
-
-    /// Which of the theme's colours the converter uses.
-    var colorIndex: Int {
-        didSet { defaults.set(colorIndex, forKey: StorageKey.colorIndex) }
     }
 
     var isGridView: Bool {
@@ -65,7 +59,6 @@ final class UnitData {
 
         category = Self.load(UnitCategory.self, forKey: StorageKey.category, from: defaults) ?? .default
         currentTheme = defaults.string(forKey: StorageKey.theme).flatMap(ThemeName.init) ?? .bright
-        colorIndex = defaults.object(forKey: StorageKey.colorIndex) as? Int ?? Color.defaultRainbowIndex
         isGridView = defaults.string(forKey: StorageKey.viewStyle) != "List"
         hapticsEnabled = defaults.object(forKey: StorageKey.haptics) as? Bool ?? true
         onboardingStep = defaults.integer(forKey: StorageKey.onboardingStep)
@@ -103,8 +96,10 @@ final class UnitData {
         .named(currentTheme)
     }
 
+    /// The theme's colours. Each unit has its own colour, so the page changes colour as the selected unit does.
     var palette: CategoryPalette {
-        CategoryPalette(theme: theme, position: colorIndex)
+        let position = category.units.firstIndex { $0.id == category.selected } ?? 0
+        return CategoryPalette(theme: theme, position: position)
     }
 
     // MARK: Units
