@@ -8,6 +8,7 @@ struct Ingredient: Identifiable {
     let density: Double
     let emoji: String
 
+    /// The first ingredient, water, is the only one available without Pro.
     static let all: [Ingredient] = [
         Ingredient(id: "water", title: "Water", density: 1, emoji: "💧"),
         Ingredient(id: "flour", title: "Flour", density: 0.507, emoji: "🌸"),

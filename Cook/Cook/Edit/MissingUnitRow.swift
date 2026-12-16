@@ -3,6 +3,7 @@ import SwiftUI
 /// A unit that can be added to the converter.
 struct MissingUnitRow: View {
     let unit: Unit
+    let isLocked: Bool
     let add: () -> Void
 
     var body: some View {
@@ -17,10 +18,14 @@ struct MissingUnitRow: View {
 
                 Spacer()
 
-                Image(systemName: "plus.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(Color.secondary)
-                    .accessibilityHidden(true)
+                if isLocked {
+                    ProTag()
+                } else {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(Color.secondary)
+                        .accessibilityHidden(true)
+                }
             }
         }
         .accessibilityHint("Adds this unit")

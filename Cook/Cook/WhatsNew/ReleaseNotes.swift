@@ -29,8 +29,8 @@ struct ReleaseNotes: Identifiable {
             ),
             ReleaseFeature(
                 icon: "checkmark.seal.fill",
-                title: "Cook Pro is unchanged",
-                detail: "If you bought Cook Pro you still have it. If not, tap Restore purchases on the Cook Pro screen."
+                title: "Cook Pro",
+                detail: "Ingredients and pounds-and-ounces now need Cook Pro. If you bought it before, you still have it. If not, tap Restore purchases on the Cook Pro screen."
             )
         ])
     ]

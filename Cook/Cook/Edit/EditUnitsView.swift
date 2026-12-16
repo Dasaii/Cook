@@ -3,7 +3,10 @@ import SwiftUI
 /// Reorders, removes and adds units.
 struct EditUnitsView: View {
     @Environment(UnitData.self) private var app
+    @Environment(StoreKitManager.self) private var store
     @Environment(\.dismiss) private var dismiss
+
+    @State private var isShowingUpgrade = false
 
     var body: some View {
         let category = app.category
@@ -24,7 +27,7 @@ struct EditUnitsView: View {
                 if !missingUnits.isEmpty {
                     Section {
                         ForEach(missingUnits) { unit in
-                            MissingUnitRow(unit: unit) {
+                            MissingUnitRow(unit: unit, isLocked: unit.isMultiUnit && !store.isPro) {
                                 add(unit)
                             }
                         }
@@ -40,12 +43,19 @@ struct EditUnitsView: View {
                     EditButton()
                 }
             }
+            .sheet(isPresented: $isShowingUpgrade) {
+                UpgradeToProView()
+            }
         }
         .tint(palette.background)
     }
 
     private func add(_ unit: Unit) {
-        withAnimation { app.addUnit(unit) }
+        if unit.isMultiUnit && !store.isPro {
+            isShowingUpgrade = true
+        } else {
+            withAnimation { app.addUnit(unit) }
+        }
     }
 
     private func move(from source: IndexSet, to destination: Int) {
@@ -61,4 +71,5 @@ struct EditUnitsView: View {
 #Preview {
     EditUnitsView()
         .environment(UnitData())
+        .environment(StoreKitManager())
 }

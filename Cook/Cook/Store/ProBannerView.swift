@@ -17,7 +17,7 @@ struct ProBannerView: View {
                 .font(.title2)
                 .fontWeight(.heavy)
 
-                Text("Unlock themes and colors")
+                Text("Unlock ingredients, themes and more")
                     .bold()
             }
             .shadow(radius: 1)

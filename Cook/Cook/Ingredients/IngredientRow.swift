@@ -3,6 +3,7 @@ import SwiftUI
 struct IngredientRow: View {
     let ingredient: Ingredient
     let isSelected: Bool
+    let isLocked: Bool
     let choose: () -> Void
 
     var body: some View {
@@ -23,6 +24,8 @@ struct IngredientRow: View {
                         .bold()
                         .foregroundStyle(.tint)
                         .accessibilityHidden(true)
+                } else if isLocked {
+                    ProTag()
                 }
             }
             .padding(.vertical, 4)
