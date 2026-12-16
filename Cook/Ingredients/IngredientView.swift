@@ -7,13 +7,32 @@ struct IngredientView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var isShowingUpgrade = false
+    @State private var searchText = ""
+
+    /// Water first, then the rest alphabetically. Each keeps its index in `Ingredient.all`,
+    /// which is how the selection is saved.
+    private static let sortedIndices: [Int] = {
+        let rest = Ingredient.all.indices.dropFirst().sorted {
+            String(localized: Ingredient.all[$0].title)
+                .localizedStandardCompare(String(localized: Ingredient.all[$1].title)) == .orderedAscending
+        }
+        return [0] + rest
+    }()
+
+    private var visibleIndices: [Int] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return Self.sortedIndices }
+        return Self.sortedIndices.filter {
+            String(localized: Ingredient.all[$0].title).localizedStandardContains(query)
+        }
+    }
 
     var body: some View {
         NavigationStack {
             List {
-                ForEach(Ingredient.all.enumerated(), id: \.element.id) { index, ingredient in
+                ForEach(visibleIndices, id: \.self) { index in
                     IngredientRow(
-                        ingredient: ingredient,
+                        ingredient: Ingredient.all[index],
                         isSelected: app.selectedIngredientIndex == index,
                         isLocked: isLocked(index)
                     ) {
@@ -21,6 +40,12 @@ struct IngredientView: View {
                     }
                 }
             }
+            .overlay {
+                if visibleIndices.isEmpty {
+                    ContentUnavailableView.search(text: searchText)
+                }
+            }
+            .searchable(text: $searchText, prompt: "Search ingredients")
             .navigationTitle("Choose ingredient")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
