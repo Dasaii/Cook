@@ -15,6 +15,8 @@ struct UnitCardView: View {
                     UnitCardResult(result: result)
                     HStack {
                         Text(verbatim: unit.name)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                         if unit.hasFlag {
                             Text(verbatim: unit.flagEmoji)
                         }
@@ -34,6 +36,8 @@ struct UnitCardView: View {
 
                         Text(verbatim: unit.name)
                             .font(.caption)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                     }
                     Spacer()
                     UnitCardResult(result: result)

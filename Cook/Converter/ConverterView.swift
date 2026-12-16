@@ -17,6 +17,9 @@ struct ConverterView: View {
                 }
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        EditUnitsButton()
+                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         SettingsButton()
                     }

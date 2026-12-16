@@ -42,6 +42,7 @@ final class UnitData {
     // MARK: Session state
 
     var isShowingSettings = false
+    var isShowingEditor = false
     var isShowingIngredients = false
     var isShowingProSheet = false
     var isKeypadExpanded = true

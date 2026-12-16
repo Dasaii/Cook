@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The units, each showing the converted value. Tap one to type in that unit, or drag to reorder.
+/// The units, each showing the converted value. Tap one to type in that unit, or press and hold to drag it into a new place.
 struct UnitListView: View {
     @Environment(UnitData.self) private var app
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -8,10 +8,12 @@ struct UnitListView: View {
     /// A working copy, so units can move under the finger before the order is saved.
     @State private var units: [Unit] = []
     @State private var draggedUnit: Unit?
-    @State private var isShowingEditor = false
-    @State private var isShowingEditButton = false
+    /// The width of a card, so the drag preview is the same size.
+    @State private var cardWidth = 0.0
+    @State private var saveTask: Task<Void, Never>?
 
     var body: some View {
+        @Bindable var app = app
         let category = app.category
         let palette = app.palette
         let ingredient = app.selectedIngredient
@@ -34,38 +36,25 @@ struct UnitListView: View {
                         category.selected == unit.id ? .regular.tint(palette.selectedBackground) : .clear,
                         in: .rect(cornerRadius: CornerRadius.card)
                     ))
-                    .contextMenu {
-                        Button("Edit units", systemImage: "pencil.circle", action: showEditor)
-                        if units.count > 1 {
-                            Button("Remove unit", systemImage: "minus.circle", role: .destructive) {
-                                remove(unit)
-                            }
-                        }
+                    .onGeometryChange(for: Double.self) { $0.size.width } action: { width in
+                        if width != cardWidth { cardWidth = width }
                     }
-                    .onDrag { startDragging(unit) }
+                    // A plain preview is quicker for iOS to prepare than a snapshot of the glass card,
+                    // and keeps the rounded corners.
+                    .onDrag {
+                        startDragging(unit)
+                    } preview: {
+                        dragPreview(for: unit)
+                    }
                     .onDrop(of: [.text], delegate: UnitDropDelegate(
                         target: unit,
                         units: $units,
                         draggedUnit: $draggedUnit,
-                        onMove: saveOrder,
-                        onDrop: { app.playHaptic(.success) }
+                        onMove: scheduleSave,
+            onDrop: finishDragging
                     ))
                     .transition(.asymmetric(
                         insertion: .scale.animation(.unitSpring.delay(appearanceDelay(for: unit))),
-                        removal: .opacity
-                    ))
-                }
-
-                if isShowingEditButton {
-                    Button(action: showEditor) {
-                        Label("Edit", systemImage: "pencil")
-                            .foregroundStyle(palette.label)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(.bounce)
-                    .transition(.asymmetric(
-                        insertion: .scale.animation(.unitSpring.delay(Double(category.units.count) * 0.05)),
                         removal: .opacity
                     ))
                 }
@@ -73,17 +62,21 @@ struct UnitListView: View {
             .animation(.unitMedium, value: units)
             .padding()
         }
+        // Dropping between the cards still ends the drag and saves the order.
+        .onDrop(of: [.text], delegate: UnitDropDelegate(
+            target: nil,
+            units: $units,
+            draggedUnit: $draggedUnit,
+            onMove: scheduleSave,
+            onDrop: finishDragging
+        ))
         .scrollIndicators(.hidden)
-        .sheet(isPresented: $isShowingEditor) {
+        .sheet(isPresented: $app.isShowingEditor) {
             EditUnitsView()
         }
         .onChange(of: category.units, initial: true) { _, newUnits in
             units = newUnits
         }
-        .onChange(of: draggedUnit) {
-            Task { await app.advanceOnboarding(from: 0, to: 1, after: .seconds(2)) }
-        }
-        .onAppear { isShowingEditButton = true }
     }
 
     /// Cards appear one after another.
@@ -91,26 +84,54 @@ struct UnitListView: View {
         Double(units.firstIndex(of: unit) ?? 0) * 0.05
     }
 
-    private func showEditor() {
-        isShowingEditor = true
-    }
+    private func dragPreview(for unit: Unit) -> some View {
+        let palette = app.palette
+        let category = app.category
+        // Continuous corners, like the cards themselves; the default circular ones don't match them.
+        let shape = RoundedRectangle(cornerRadius: CornerRadius.card, style: .continuous)
 
-    private func remove(_ unit: Unit) {
-        withAnimation(.unitMedium) {
-            app.removeUnits([unit.id])
-            units = app.category.units
+        return UnitCardView(
+            unit: unit,
+            result: UnitConverter.displayString(for: unit, in: category, ingredient: app.selectedIngredient),
+            isSelected: category.selected == unit.id,
+            isGridView: app.isGridView,
+            palette: palette
+        )
+        .frame(width: cardWidth)
+        .background {
+            palette.background.brightness(-0.05)
         }
+        .clipShape(shape)
+        .contentShape(.dragPreview, shape)
     }
 
     private func startDragging(_ unit: Unit) -> NSItemProvider {
-        app.playHaptic(.heavy)
-        draggedUnit = unit
+        // Changing state here redraws the list while iOS is still taking its snapshot of the card
+        // for the drag, so wait until the drag has begun.
+        Task { @MainActor in
+            app.playHaptic(.heavy)
+            draggedUnit = unit
+        }
         return NSItemProvider(object: unit.name as NSString)
     }
 
-    private func saveOrder() {
+    /// Saves once the cards stop moving, rather than on every move, which would redraw the whole app
+    /// mid-drag. This keeps the order even when the drop is missed.
+    private func scheduleSave() {
+        saveTask?.cancel()
+        saveTask = Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled else { return }
+            app.setUnits(units)
+        }
+    }
+
+    private func finishDragging() {
+        saveTask?.cancel()
         app.setUnits(units)
-        app.playHaptic(.light)
+        app.playHaptic(.success)
+        // Advance the hint after the drag rather than during it, which froze the first drag.
+        Task { await app.advanceOnboarding(from: 0, to: 1, after: .seconds(1)) }
     }
 }
 

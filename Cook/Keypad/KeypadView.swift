@@ -11,6 +11,8 @@ struct KeypadView: View {
     /// Stays true until just after a swipe ends, so that lifting the finger doesn't also press a key.
     @State private var ignoresTaps = false
     @State private var width = 0.0
+    /// How far the rows have been dragged sideways, so that they follow the finger.
+    @State private var dragOffset = 0.0
 
     /// Four keys and their spacing fit across the keypad, inset from its edges.
     private var keyWidth: Double {
@@ -19,7 +21,12 @@ struct KeypadView: View {
 
     private var rowOffset: Double {
         let distance = keyWidth / 2 + Self.spacing / 2
-        return app.isShowingOperators ? -distance : distance
+        let resting = app.isShowingOperators ? -distance : distance
+        let proposed = resting + dragOffset
+        // Resist dragging past either end.
+        if proposed > distance { return distance + (proposed - distance) * 0.2 }
+        if proposed < -distance { return -distance + (proposed + distance) * 0.2 }
+        return proposed
     }
 
     var body: some View {
@@ -62,10 +69,13 @@ struct KeypadView: View {
             width = newWidth
         }
         .simultaneousGesture(
-            DragGesture(minimumDistance: 50)
+            DragGesture(minimumDistance: 10, coordinateSpace: .global)
                 .updating($isSwiping) { _, isSwiping, _ in isSwiping = true }
+                .onChanged { value in
+                    dragOffset = value.translation.width
+                }
                 .onEnded { value in
-                    showOperators(afterSwiping: value.translation.width)
+                    showOperators(afterSwiping: value.translation.width, projected: value.predictedEndTranslation.width)
                 }
         )
         .onChange(of: isSwiping) {
@@ -77,8 +87,13 @@ struct KeypadView: View {
         }
     }
 
-    private func showOperators(afterSwiping distance: Double) {
-        guard abs(distance) > 50 else { return }
-        withAnimation(.unitSpring) { app.isShowingOperators = distance < 0 }
+    private func showOperators(afterSwiping distance: Double, projected: Double) {
+        withAnimation(.smooth(duration: 0.35)) {
+            dragOffset = 0
+            // Only horizontal swipes count; a flick or a long enough drag switches sides.
+            if abs(distance) > 40 || abs(projected) > 100 {
+                app.isShowingOperators = (abs(distance) > 40 ? distance : projected) < 0
+            }
+        }
     }
 }

@@ -22,7 +22,9 @@ struct KeyButton: View {
                 .frame(width: width)
                 .frame(minHeight: 44)
                 .foregroundStyle(isPendingOperator ? palette.background : palette.label)
-                .opacity(app.isShowingOperators && !key.isOperation ? 0.5 : 1)
+                // Never exactly 1: SwiftUI skips the layer for full opacity, and building it during
+                // the first swipe made that swipe stutter.
+                .opacity(app.isShowingOperators && !key.isOperation ? 0.5 : 0.999)
         }
         .buttonStyle(.glassControl(isPendingOperator ? .regular.tint(palette.label) : .clear, in: .capsule))
         .keyboardShortcut(key.shortcut)
