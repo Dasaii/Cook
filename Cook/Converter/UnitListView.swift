@@ -74,8 +74,14 @@ struct UnitListView: View {
         .sheet(isPresented: $app.isShowingEditor) {
             EditUnitsView()
         }
-        .onChange(of: category.units, initial: true) { _, newUnits in
+        .onChange(of: category.units) { _, newUnits in
             units = newUnits
+        }
+        // The cards are added once the empty list has appeared, so each one animates in. Setting them
+        // before the first frame made them all appear together.
+        .task {
+            try? await Task.sleep(for: .milliseconds(400))
+            units = category.units
         }
     }
 

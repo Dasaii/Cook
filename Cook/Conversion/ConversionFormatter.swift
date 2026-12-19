@@ -2,6 +2,17 @@ import Foundation
 
 /// Formats conversion results with a precision suited to their size.
 enum ConversionFormatter {
+    /// The decimal separator the keypad shows. Typed text is always stored with ".", so saved values and
+    /// the calculator don't depend on the locale.
+    static var decimalSeparator: String {
+        Locale.current.decimalSeparator ?? "."
+    }
+
+    /// Keypad text as the user should read it, with their locale's decimal separator.
+    static func localizedInput(_ text: String) -> String {
+        text.replacing(".", with: decimalSeparator)
+    }
+
     /// A result for display, using the user's locale.
     static func displayString(for measurement: Measurement<Dimension>, locale: Locale = .current) -> String {
         string(for: measurement, locale: locale, grouping: .automatic)

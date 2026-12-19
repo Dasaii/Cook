@@ -16,7 +16,7 @@ struct KeyLabel: View {
                 .frame(height: 28)
                 .frame(maxWidth: 36)
         case nil:
-            Text(verbatim: key.label)
+            Text(verbatim: key.action == .decimalPoint ? ConversionFormatter.decimalSeparator : key.label)
                 .font(.title)
                 .bold()
         }

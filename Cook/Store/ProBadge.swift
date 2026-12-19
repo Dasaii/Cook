@@ -5,7 +5,7 @@ struct ProBadge<Background: ShapeStyle>: View {
     let background: Background
 
     var body: some View {
-        Text("Pro")
+        Text(verbatim: "Pro")
             .font(.title3)
             .fontWeight(.black)
             .padding(.horizontal, 12)

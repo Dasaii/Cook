@@ -15,7 +15,7 @@ struct UpgradeToProView: View {
                 VStack(spacing: 16) {
                     VStack {
                         HStack(spacing: 4) {
-                            Text("Cook")
+                            Text(verbatim: "Cook")
                             ProBadge(background: .white.opacity(0.3))
                         }
                         .font(.title2)

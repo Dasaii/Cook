@@ -14,7 +14,7 @@ struct SettingsHeader: View {
                 .accessibilityHidden(true)
 
             HStack(spacing: 4) {
-                Text("Cook")
+                Text(verbatim: "Cook")
                 if store.isPro {
                     ProBadge(background: AngularGradient.pro)
                         .foregroundStyle(.white)

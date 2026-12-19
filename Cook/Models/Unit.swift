@@ -51,7 +51,7 @@ struct Unit: Identifiable, Codable {
         let formatter = MeasurementFormatter()
         formatter.unitStyle = .long
         guard let secondaryUnit else { return formatter.string(from: unit) }
-        return "\(formatter.string(from: secondaryUnit)) and \(formatter.string(from: unit))"
+        return String(localized: "\(formatter.string(from: secondaryUnit)) and \(formatter.string(from: unit))", comment: "A combined unit, such as 'pounds and ounces'. The first value is the larger unit.")
     }
 }
 

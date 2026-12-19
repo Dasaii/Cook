@@ -23,7 +23,7 @@ struct InputFieldView: View {
 
         Button(action: select) {
             HStack {
-                Text(verbatim: value)
+                Text(verbatim: ConversionFormatter.localizedInput(value))
                     .foregroundStyle(palette.label)
 
                 if let pendingOperator {
