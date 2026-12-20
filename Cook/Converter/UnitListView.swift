@@ -33,7 +33,7 @@ struct UnitListView: View {
                         )
                     }
                     .buttonStyle(.glassControl(
-                        category.selected == unit.id ? .regular.tint(palette.selectedBackground) : .clear,
+                        category.selected == unit.id ? .regular.tint(palette.selectedTint) : .clear,
                         in: .rect(cornerRadius: CornerRadius.card)
                     ))
                     .onGeometryChange(for: Double.self) { $0.size.width } action: { width in

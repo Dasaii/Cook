@@ -6,6 +6,11 @@ struct Theme {
     let label: Color
     let secondaryLabel: Color
     let selectedUnitBackground: [Color]
+    /// How strongly the selected unit is filled. Bright keeps it light so the card reads as tinted glass.
+    var selectedUnitOpacity = 0.7
+    var selectedUnitTintOpacity = 1.0
+    /// Selected unit text colour. Nil uses the page colour, which suits a solid fill.
+    var selectedUnitLabel: Color? = nil
     let tint: [Color]
     let font: Font.Design
 
@@ -14,6 +19,8 @@ struct Theme {
         label: .white,
         secondaryLabel: .white.opacity(0.6),
         selectedUnitBackground: [.white],
+        selectedUnitOpacity: 0.55,
+        selectedUnitTintOpacity: 0.6,
         tint: Color.rainbow,
         font: .rounded
     )

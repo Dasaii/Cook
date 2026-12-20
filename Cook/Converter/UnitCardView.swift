@@ -47,11 +47,11 @@ struct UnitCardView: View {
         .frame(maxWidth: .infinity, minHeight: 60)
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .foregroundStyle(isSelected ? palette.background : palette.label)
+        .foregroundStyle(isSelected ? palette.selectedLabel : palette.label)
         .background {
             // Tinted glass alone takes on too much of the colour behind it for the text to stand out.
             palette.selectedBackground
-                .opacity(isSelected ? 0.7 : 0)
+                .opacity(isSelected ? palette.selectedOpacity : 0)
                 .clipShape(.rect(cornerRadius: CornerRadius.card))
         }
         .accessibilityElement(children: .ignore)
