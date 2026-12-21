@@ -42,7 +42,12 @@ final class UnitData {
     // MARK: Session state
 
     var isShowingSettings = false
-    var isShowingEditor = false
+    /// Whether the unit cards are jiggling, so they can be reordered and removed. Change this through
+    /// `setEditingUnits(_:)`, so everything moves together.
+    private(set) var isEditingUnits = false
+    /// The unit that was selected when editing started, to go back to when it stops.
+    private var selectionBeforeEditing: UnitID?
+    var isShowingAddUnits = false
     var isShowingIngredients = false
     var isShowingProSheet = false
     var isKeypadExpanded = true
@@ -104,6 +109,31 @@ final class UnitData {
     }
 
     // MARK: Units
+
+    /// Starts or stops editing the units: the cards jiggle, the keypad slides away and the toolbar changes.
+    func setEditingUnits(_ isEditing: Bool) {
+        guard isEditing != isEditingUnits else { return }
+        playHaptic(isEditing ? .heavy : .success)
+        if isEditing {
+            selectionBeforeEditing = category.selected
+        } else {
+            restoreSelection()
+        }
+        withAnimation(.smooth(duration: 0.45)) {
+            isEditingUnits = isEditing
+        }
+    }
+
+    /// Goes back to the unit that was selected before editing, or to the first unit if that one was removed.
+    /// The first unit is picked now rather than when the unit was removed, as the cards may have moved since.
+    private func restoreSelection() {
+        defer { selectionBeforeEditing = nil }
+        guard let previous = selectionBeforeEditing, let first = category.units.first else { return }
+        let id = category.units.contains { $0.id == previous } ? previous : first.id
+        guard id != category.selected else { return }
+        category.selected = id
+        selectedInput = category.selectedUnit.isMultiUnit ? .secondary : .primary
+    }
 
     func addUnit(_ unit: Unit) {
         category.units.append(unit)
