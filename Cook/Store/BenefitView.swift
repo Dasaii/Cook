@@ -8,9 +8,8 @@ struct BenefitView: View {
             Image(systemName: benefit.icon)
                 .font(.title2)
                 .bold()
-                .frame(width: 44, height: 44)
-                .padding(8)
-                .background(Color(.systemBackground).opacity(0.5), in: .rect(cornerRadius: CornerRadius.large))
+                .frame(width: 48, height: 48)
+                .glassEffect(.clear, in: .rect(cornerRadius: CornerRadius.large))
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading) {
@@ -20,9 +19,10 @@ struct BenefitView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding()
+        .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.ultraThinMaterial, in: .rect(cornerRadius: CornerRadius.banner))
+        // Follows the curve of the icon's tile, which sits 12 points inside it.
+        .background(.ultraThinMaterial, in: .rect(cornerRadius: CornerRadius.card))
         .accessibilityElement(children: .combine)
     }
 }

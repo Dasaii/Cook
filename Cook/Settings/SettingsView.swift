@@ -88,6 +88,7 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .close) { dismiss() }
+                        .tint(.primary)
                 }
             }
             .sheet(isPresented: $isShowingUpgrade) {

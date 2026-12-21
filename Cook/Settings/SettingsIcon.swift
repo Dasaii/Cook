@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// A white symbol on a small tile of tinted glass.
 struct SettingsIcon: View {
     let source: IconSource
     let color: Color
@@ -18,9 +19,10 @@ struct SettingsIcon: View {
                     .frame(width: 22)
             }
         }
-        .frame(width: 36, height: 36)
         .foregroundStyle(.white)
-        .background(color, in: .rect(cornerRadius: CornerRadius.medium))
+        .shadow(color: .black.opacity(0.3), radius: 1.5, y: 1)
+        .frame(width: 36, height: 36)
+        .glassEffect(.regular.tint(color), in: .rect(cornerRadius: CornerRadius.medium))
         .accessibilityHidden(true)
     }
 }
