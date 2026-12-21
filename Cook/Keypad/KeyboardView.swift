@@ -34,13 +34,35 @@ struct KeyboardView: View {
         .offset(y: dragOffset)
         .background(alignment: .top) {
             // Taller than any drag or the bottom safe area, so the edge never shows underneath.
-            app.palette.background
-                .brightness(-0.05)
+            // A plain blur, so the units scrolling behind show through softly in the palette's own colour,
+            // looking the same whatever the system's glass settings.
+            BackdropBlur()
+                .overlay {
+                    // The blur boosts saturation; this sets the hue and saturation back to the palette's
+                    // exactly, keeping only the blur's light and dark.
+                    app.palette.background
+                        .blendMode(.color)
+                        .animation(.unitSlow, value: app.palette)
+                }
+                .compositingGroup()
+                // The white keys and text lighten the blur, so deepen it a little. Multiplying the palette
+                // colour by itself darkens it and pushes it further from grey, where black would dull it.
+                .overlay {
+                    app.palette.background
+                        .opacity(0.3)
+                        .blendMode(.multiply)
+                        .animation(.unitSlow, value: app.palette)
+                }
+                .overlay(alignment: .top) {
+                    // A thin highlight where the glass meets the units, like the lit edge of a pane.
+                    Rectangle()
+                        .fill(.white.opacity(0.4))
+                        .frame(height: 1)
+                }
                 // Reach the edges of the screen, even where a side safe area holds the keys back.
                 .ignoresSafeArea(.container, edges: .horizontal)
                 .frame(height: 2000)
                 .offset(y: dragOffset)
-                .animation(.unitSlow, value: app.palette)
         }
         .accessibilityElement(children: .contain)
         .accessibilityActions {

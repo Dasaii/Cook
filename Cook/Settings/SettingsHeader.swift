@@ -6,10 +6,9 @@ struct SettingsHeader: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            Image(.icon)
+            Image(.launchIcon)
                 .resizable()
                 .frame(width: 100, height: 100)
-                .clipShape(.rect(cornerRadius: CornerRadius.section))
                 .padding(.bottom)
                 .accessibilityHidden(true)
 
