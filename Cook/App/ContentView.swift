@@ -4,6 +4,7 @@ import SwiftUI
 struct ContentView: View {
     @Environment(UnitData.self) private var app
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.accessibilityReduceMotion) private var systemReducesMotion
 
     @AppStorage("reviewActionCompletedCount") private var reviewActionCount = 0
     @AppStorage("lastVersionPromptedForReview") private var lastVersionPromptedForReview = ""
@@ -23,6 +24,7 @@ struct ContentView: View {
         .sheet(item: $releaseNotes, onDismiss: askForReview) { notes in
             WhatsNewView(notes: notes)
         }
+        .environment(\.reducesMotion, systemReducesMotion || app.reduceMotion)
     }
 
     /// Shows what's new after an update, then asks for a review once that's closed. Otherwise the visit counts

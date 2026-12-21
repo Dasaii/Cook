@@ -41,6 +41,12 @@ struct SettingsView: View {
                             color: Color.rainbow[2],
                             isOn: $app.reduceHaptics
                         )
+                        SettingsToggle(
+                            title: "Reduce motion",
+                            icon: "figure.walk.motion",
+                            color: Color.rainbow[3],
+                            isOn: $app.reduceMotion
+                        )
                     }
 
                     Text("Support us")

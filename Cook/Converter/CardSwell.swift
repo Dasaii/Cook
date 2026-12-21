@@ -14,7 +14,7 @@ struct CardSwell<Content: View>: View {
     /// Whether the card is drawn flat. Nil until it appears, when it takes whatever the list is doing.
     @State private var isFlat: Bool?
     @State private var scale = 1.0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.reducesMotion) private var reduceMotion
 
     /// When editing stops, the cards wait for their jiggle to settle before glass comes back.
     private static var settle: Double { 0.25 }

@@ -8,6 +8,7 @@ final class UnitData {
         static let theme = "theme"
         static let viewStyle = "view"
         static let haptics = "haptics"
+        static let reduceMotion = "reduceMotion"
         static let onboardingStep = "onboardingStep"
     }
 
@@ -35,6 +36,11 @@ final class UnitData {
         didSet { defaults.set(hapticsEnabled, forKey: StorageKey.haptics) }
     }
 
+    /// Calmer animations, on top of the system's Reduce Motion setting.
+    var reduceMotion: Bool {
+        didSet { defaults.set(reduceMotion, forKey: StorageKey.reduceMotion) }
+    }
+
     var onboardingStep: Int {
         didSet { defaults.set(onboardingStep, forKey: StorageKey.onboardingStep) }
     }
@@ -48,6 +54,9 @@ final class UnitData {
     /// The unit that was selected when editing started, to go back to when it stops.
     private var selectionBeforeEditing: UnitID?
     var isShowingAddUnits = false
+    /// Where the unit just tapped is on the screen, in global coordinates, so the new page colour can
+    /// spread out from it. Taken by the converter as the colour changes.
+    var colourOrigin: CGPoint?
     var isShowingIngredients = false
     var isShowingProSheet = false
     var isKeypadExpanded = true
@@ -67,6 +76,7 @@ final class UnitData {
         currentTheme = defaults.string(forKey: StorageKey.theme).flatMap(ThemeName.init) ?? .bright
         isGridView = defaults.string(forKey: StorageKey.viewStyle) != "List"
         hapticsEnabled = defaults.object(forKey: StorageKey.haptics) as? Bool ?? true
+        reduceMotion = defaults.bool(forKey: StorageKey.reduceMotion)
         onboardingStep = defaults.integer(forKey: StorageKey.onboardingStep)
         selectedInput = category.selectedUnit.isMultiUnit ? .secondary : .primary
     }

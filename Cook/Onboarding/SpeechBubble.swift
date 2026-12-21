@@ -3,7 +3,7 @@ import SwiftUI
 /// A hint whose tail points at the control it describes.
 struct SpeechBubble: View {
     @Environment(UnitData.self) private var app
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.reducesMotion) private var reduceMotion
     @State private var isBouncing = false
 
     let text: LocalizedStringResource

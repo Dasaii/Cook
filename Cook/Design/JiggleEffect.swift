@@ -8,7 +8,7 @@ struct JiggleEffect: ViewModifier {
     /// Varies the timing, so neighbouring views don't move in step.
     let seed: Int
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.reducesMotion) private var reduceMotion
 
     /// How far into the rocking the view is, from 0 (still) to 1 (full swing). Animated.
     @State private var strength = 0.0

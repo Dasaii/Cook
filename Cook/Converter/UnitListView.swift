@@ -187,6 +187,9 @@ struct UnitListView: View {
         case .tapped:
             if !app.isEditingUnits {
                 taps[unit.id, default: 0] += 1
+                if let frame = layout.cardFrames[unit.id] {
+                    app.colourOrigin = CGPoint(x: frame.midX + layout.listOrigin.x, y: frame.midY + layout.listOrigin.y)
+                }
                 app.select(unit)
             }
         case .held(let windowLocation):

@@ -40,18 +40,16 @@ struct KeyboardView: View {
                 .overlay {
                     // The blur boosts saturation; this sets the hue and saturation back to the palette's
                     // exactly, keeping only the blur's light and dark.
-                    app.palette.background
+                    PageColourFill()
                         .blendMode(.color)
-                        .animation(.unitSlow, value: app.palette)
                 }
                 .compositingGroup()
                 // The white keys and text lighten the blur, so deepen it a little. Multiplying the palette
                 // colour by itself darkens it and pushes it further from grey, where black would dull it.
                 .overlay {
-                    app.palette.background
+                    PageColourFill()
                         .opacity(0.3)
                         .blendMode(.multiply)
-                        .animation(.unitSlow, value: app.palette)
                 }
                 .overlay(alignment: .top) {
                     // A thin highlight where the glass meets the units, like the lit edge of a pane.
