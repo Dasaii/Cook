@@ -1,0 +1,66 @@
+{
+  "identifier": "7CADFAFF",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "14E7B3C6",
+      "localizations": [
+        {
+          "description": "Unlock ingredients, multi-units and themes in Cook",
+          "displayName": "Cook Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "Desbloquea ingredientes, unidades combinadas y temas en Cook",
+          "displayName": "Cook Pro",
+          "locale": "es_ES"
+        },
+        {
+          "description": "Débloquez les ingrédients, les unités combinées et les thèmes dans Cook",
+          "displayName": "Cook Pro",
+          "locale": "fr_FR"
+        },
+        {
+          "description": "Schalte in Cook Zutaten, kombinierte Einheiten und Designs frei",
+          "displayName": "Cook Pro",
+          "locale": "de_DE"
+        },
+        {
+          "description": "Sblocca ingredienti, unità combinate e temi in Cook",
+          "displayName": "Cook Pro",
+          "locale": "it_IT"
+        },
+        {
+          "description": "Desbloqueie ingredientes, unidades combinadas e temas no Cook",
+          "displayName": "Cook Pro",
+          "locale": "pt_BR"
+        },
+        {
+          "description": "Cookで材料、複合単位、テーマを解放",
+          "displayName": "Cook Pro",
+          "locale": "ja_JP"
+        },
+        {
+          "description": "在 Cook 中解锁食材、组合单位和主题",
+          "displayName": "Cook Pro",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "cookpro",
+      "referenceName": "CookPro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
